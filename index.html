@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#StuGotRich — Wedding Weekend Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #faf8f5;
+    color: #3a3226;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #4a6741 0%, #2d4a2d 50%, #1a3a2a 100%);
+    color: #fff;
+    text-align: center;
+    padding: 28px 20px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    position: relative;
+    z-index: 1;
+  }
+  .header .subtitle {
+    font-size: 0.9rem;
+    font-weight: 300;
+    margin-top: 4px;
+    opacity: 0.9;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+  .header .hashtag {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    margin-top: 3px;
+    opacity: 0.75;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+
+  .day-tabs {
+    display: flex;
+    background: #f5f1eb;
+    border-bottom: 1px solid #e8e2d9;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .day-tabs::-webkit-scrollbar { display: none; }
+  .day-tab {
+    flex: 1;
+    min-width: 100px;
+    padding: 12px 16px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #8a7d6b;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    user-select: none;
+    white-space: nowrap;
+    font-family: 'Inter', sans-serif;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .day-tab:hover { color: #5a4d3a; background: #efe9df; }
+  .day-tab.active {
+    color: #4a6741;
+    border-bottom-color: #4a6741;
+    font-weight: 600;
+    background: #eef3ec;
+  }
+  .day-tab .tab-day { font-size: 0.72rem; opacity: 0.7; display: block; margin-top: 1px; }
+
+  .container {
+    display: flex;
+    height: calc(100vh - 150px);
+  }
+
+  .sidebar {
+    width: 400px;
+    min-width: 360px;
+    background: #faf8f5;
+    overflow-y: auto;
+    border-right: 1px solid #e8e2d9;
+    padding: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #c4b99a #f0ece4;
+  }
+  .sidebar::-webkit-scrollbar { width: 6px; }
+  .sidebar::-webkit-scrollbar-track { background: #f0ece4; }
+  .sidebar::-webkit-scrollbar-thumb { background: #c4b99a; border-radius: 3px; }
+
+  .category { border-bottom: 1px solid #e8e2d9; }
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 20px;
+    cursor: pointer;
+    background: #f5f1eb;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #5a4d3a;
+    transition: background 0.2s;
+    user-select: none;
+  }
+  .category-header:hover { background: #efe9df; }
+  .category-header .icon { font-size: 1rem; }
+  .category-header .arrow {
+    margin-left: auto;
+    transition: transform 0.3s;
+    font-size: 0.7rem;
+    opacity: 0.5;
+  }
+  .category-header.collapsed .arrow { transform: rotate(-90deg); }
+  .category-items { padding: 0; }
+  .category-items.hidden { display: none; }
+
+  .timeline-event {
+    position: relative;
+    padding: 12px 20px 12px 48px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: none;
+  }
+  .timeline-event::before {
+    content: '';
+    position: absolute;
+    left: 26px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #ddd6c9;
+  }
+  .timeline-event:first-child::before { top: 50%; }
+  .timeline-event:last-child::before { bottom: 50%; }
+  .timeline-event:only-child::before { display: none; }
+  .timeline-event::after {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2.5px solid #4a6741;
+    background: #fff;
+    z-index: 1;
+    transition: all 0.2s;
+  }
+  .timeline-event:hover { background: #f0ece4; }
+  .timeline-event.active { background: #eae4d8; }
+  .timeline-event.active::after {
+    background: #4a6741;
+    transform: translateY(-50%) scale(1.15);
+  }
+  .timeline-event.is-wedding::after {
+    width: 18px;
+    height: 18px;
+    left: 18px;
+    border-color: #c9a84c;
+    background: #c9a84c;
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.25);
+  }
+
+  .event-time {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #4a6741;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .event-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #3a3226;
+    margin: 2px 0 1px;
+  }
+  .event-venue { font-size: 0.78rem; color: #8a7d6b; }
+  .event-attire {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 500;
+    padding: 1px 7px;
+    border-radius: 8px;
+    margin-top: 4px;
+    background: #f0ece4;
+    color: #6b6055;
+  }
+
+  .location-card {
+    padding: 12px 20px 12px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+  }
+  .location-card:hover { background: #f0ece4; }
+  .location-card.active { background: #eae4d8; border-left-color: currentColor; }
+  .location-card .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #3a3226;
+    margin-bottom: 2px;
+  }
+  .location-card .address { font-size: 0.78rem; color: #8a7d6b; line-height: 1.4; }
+  .location-card .card-note { font-size: 0.75rem; color: #6b6055; font-style: italic; margin-top: 3px; }
+
+  .map-wrap { flex: 1; position: relative; }
+  #map { width: 100%; height: 100%; }
+
+  .legend {
+    position: absolute;
+    bottom: 20px;
+    right: 14px;
+    z-index: 999;
+    background: rgba(250, 248, 245, 0.95);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+    padding: 12px 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    font-size: 0.74rem;
+  }
+  .legend-title {
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8a7d6b;
+    margin-bottom: 6px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .legend-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+
+  .leaflet-popup-content-wrapper {
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    font-family: 'Inter', sans-serif;
+  }
+  .leaflet-popup-content { margin: 14px 16px; line-height: 1.5; }
+  .popup-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #3a3226;
+    margin-bottom: 2px;
+  }
+  .popup-cat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 5px; }
+  .popup-line { font-size: 0.82rem; color: #6b6055; margin: 2px 0; }
+  .popup-note { font-size: 0.8rem; color: #5a4d3a; margin-top: 5px; font-style: italic; }
+  .popup-dir { display: inline-block; margin-top: 8px; font-size: 0.78rem; color: #4a6741; font-weight: 500; text-decoration: none; }
+  .popup-dir:hover { text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .container { flex-direction: column; height: auto; }
+    .sidebar { width: 100%; min-width: unset; max-height: 42vh; border-right: none; border-bottom: 1px solid #e8e2d9; }
+    .map-wrap { height: 50vh; }
+    .header h1 { font-size: 1.5rem; }
+    .header { padding: 20px 16px 16px; }
+    .day-tab { padding: 10px 12px; font-size: 0.72rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Richelle & Stuart</h1>
+  <div class="subtitle">May 27–29, 2026  ·  Arcata, California</div>
+  <div class="hashtag">#StuGotRich</div>
+</div>
+
+<div class="day-tabs" id="dayTabs">
+  <button class="day-tab active" data-day="all">All<span class="tab-day">Overview</span></button>
+  <button class="day-tab" data-day="wed">Wednesday<span class="tab-day">May 27</span></button>
+  <button class="day-tab" data-day="thu">Thursday<span class="tab-day">May 28</span></button>
+  <button class="day-tab" data-day="fri">Friday<span class="tab-day">May 29</span></button>
+  <button class="day-tab" data-day="stay">Stay & Travel<span class="tab-day">Hotels · Airport</span></button>
+  <button class="day-tab" data-day="explore">Explore<span class="tab-day">Things To Do</span></button>
+</div>
+
+<div class="container">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="map-wrap">
+    <div id="map"></div>
+    <div class="legend">
+      <div class="legend-title">Map Key</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#4a6741;"></div> Wed Events</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#6b8f62;"></div> Thu Events</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#c9a84c;"></div> Wedding Day</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#35566b;"></div> Hotels</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#6b5035;"></div> Airport</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#8b3a6b;"></div> Things To Do</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const locations = [
+  { id: 'breakfast', name: 'Pre-Hike Breakfast', day: 'wed', category: 'event', time: '9:00 AM \u2013 10:00 AM', sortTime: 900, venue: 'Cafe Brio', address: '791 G Street, Arcata, CA 95521', attire: 'Hiking Boots & Attire', lat: 40.8682, lng: -124.0828, note: 'Coffee & quick breakfast before heading into the redwoods', color: '#4a6741', icon: '\u2615' },
+  { id: 'hike', name: 'The Enchanted Redwood Hike', day: 'wed', category: 'event', time: '10:00 AM \u2013 2:00 PM', sortTime: 1000, venue: 'Trillium Falls Trail', address: 'Orick, CA 95555', attire: 'Hiking Boots & Attire', lat: 41.31606, lng: -124.04734, note: 'Morning hike through old-growth redwoods', color: '#4a6741', icon: '\ud83e\uddf6' },
+  { id: 'spa', name: 'Optional Bayside Spa Time', day: 'wed', category: 'event', time: '10:00 AM \u2013 5:00 PM', sortTime: 1001, venue: 'Humboldt Bay Social Club', address: '900 New Navy Base Rd, Samoa, CA 95564', attire: 'Bathing Suits or Birthday Suits', lat: 40.77969, lng: -124.20849, note: 'Relax before the festivities \u2014 hot tubs, sauna & bay views', color: '#4a6741', icon: '\u2728' },
+  { id: 'dinner', name: 'Redwood Dinner Gathering', day: 'wed', category: 'event', time: '6:00 PM \u2013 8:30 PM', sortTime: 1800, venue: "Larrupin' Cafe", address: '1658 Patricks Point Dr, Trinidad, CA 95570', attire: 'Redwood Dinner Vibes', lat: 41.08983, lng: -124.15144, note: 'Optional dinner & drinks after a day of adventure', color: '#4a6741', icon: '\ud83c\udf77' },
+  { id: 'coffee', name: 'Coffee & Shop Time', day: 'thu', category: 'event', time: '10:00 AM \u2013 1:00 PM', sortTime: 1000, venue: 'Northtown Coffee', address: '1603 G Street, Arcata, CA 95521', attire: 'Casual', lat: 40.8710, lng: -124.0829, note: 'Grab coffee, catch up, explore the Arcata shops', color: '#6b8f62', icon: '\u2615' },
+  { id: 'welcome', name: 'The Welcome Party', day: 'thu', category: 'event', time: '5:00 PM \u2013 9:00 PM', sortTime: 1700, venue: 'Humboldt Bay Social Club', address: '900 New Navy Base Rd, Samoa, CA 95564', attire: 'Coastal Cocktails', lat: 40.77969, lng: -124.20849, note: 'Cocktails, small bites & sunset views over the bay', color: '#6b8f62', icon: '\ud83e\udd42' },
+  { id: 'wedding', name: "Richelle & Stuart's Wedding", day: 'fri', category: 'event', time: '2:00 PM \u2013 10:00 PM', sortTime: 1400, venue: 'Ridgefield Weddings', address: '2242 Fickle Hill Rd, Arcata, CA 95521', attire: 'Formal \u2014 Enchanted', lat: 40.86745, lng: -124.04266, note: 'Romance beneath the redwoods', color: '#c9a84c', icon: '\ud83d\udc8d', isWedding: true },
+  { id: 'bluelake', name: 'Blue Lake Casino Hotel', day: 'stay', category: 'hotel', address: '777 Casino Way, Blue Lake, CA 95525', lat: 40.8835, lng: -123.9881, note: 'Casino, Spa & Pool \u00b7 From $141/night \u00b7 Code: 2605STUGOT', color: '#35566b', icon: '\ud83c\udfe8' },
+  { id: 'carterhouse', name: 'Carter House Inns', day: 'stay', category: 'hotel', address: '301 L Street, Eureka, CA 95501', lat: 40.8029, lng: -124.1637, note: 'Boutique inn & Restaurant 301', color: '#35566b', icon: '\ud83c\udfe8' },
+  { id: 'holidayinn', name: 'Holiday Inn Express & Suites', day: 'stay', category: 'hotel', address: '3107 Concorde Dr, McKinleyville, CA 95519', lat: 40.9466, lng: -124.1005, note: 'Near Arcata/Eureka Airport', color: '#35566b', icon: '\ud83c\udfe8' },
+  { id: 'bestwestern', name: 'Best Western Plus Humboldt Bay Inn', day: 'stay', category: 'hotel', address: '232 W 5th Street, Eureka, CA 95501', lat: 40.7999, lng: -124.1665, note: 'Downtown Eureka', color: '#35566b', icon: '\ud83c\udfe8' },
+  { id: 'acv', name: 'Arcata / Eureka Airport (ACV)', day: 'stay', category: 'airport', address: '3561 Boeing Ave, McKinleyville, CA 95519', lat: 40.9781, lng: -124.1086, note: '30\u201345 min from venues \u00b7 Direct flights via Breeze from Burbank (~$150 RT)', color: '#6b5035', icon: '\u2708\ufe0f' },
+  { id: 'trinidad', name: 'Explore Trinidad', day: 'explore', category: 'activity', address: 'Trinidad, CA 95570', lat: 41.0592, lng: -124.1434, note: '20 min north \u00b7 Walk Trinidad Head for unreal views', color: '#8b3a6b', icon: '\ud83c\udf0a' },
+  { id: 'ladybird', name: 'Lady Bird Johnson Grove', day: 'explore', category: 'activity', address: 'Bald Hills Rd, Orick, CA 95555', venue: 'Redwood National Park', lat: 41.3581, lng: -124.0244, note: 'Easy scenic stroll through ancient redwoods', color: '#8b3a6b', icon: '\ud83c\udf32' },
+  { id: 'prairiecreek', name: 'Prairie Creek / Fern Canyon', day: 'explore', category: 'activity', address: 'Newton B. Drury Scenic Pkwy, Orick, CA 95555', lat: 41.3728, lng: -124.0284, note: 'Fern Canyon \u2014 popular day trip from Arcata', color: '#8b3a6b', icon: '\ud83c\udf3f' },
+  { id: 'arcataplaza', name: 'Eat & Drink in Arcata', day: 'explore', category: 'activity', address: 'Arcata Plaza, Arcata, CA 95521', lat: 40.8682, lng: -124.0828, note: 'Walk the Plaza \u00b7 Coffee, pastries & local restaurants', color: '#8b3a6b', icon: '\ud83c\udf7d\ufe0f' },
+  { id: 'moonstone', name: 'Moonstone Beach', day: 'explore', category: 'activity', address: '100 Moonstone Beach Rd, Trinidad, CA 95570', lat: 41.0474, lng: -124.1342, note: 'Dramatic, romantic Northern California coastline', color: '#8b3a6b', icon: '\ud83c\udfd6\ufe0f' }
+];
+
+const sections = [
+  { day: 'wed', label: 'Wednesday, May 27', sublabel: 'Adventure Day', icon: '\ud83c\udf32', type: 'timeline' },
+  { day: 'thu', label: 'Thursday, May 28', sublabel: 'Welcome Day', icon: '\ud83e\udd42', type: 'timeline' },
+  { day: 'fri', label: 'Friday, May 29', sublabel: 'Wedding Day', icon: '\ud83d\udc8d', type: 'timeline' },
+  { day: 'stay', label: 'Hotels & Airport', sublabel: '', icon: '\ud83c\udfe8', type: 'cards' },
+  { day: 'explore', label: 'Things To Do', sublabel: 'Anytime', icon: '\ud83c\udf0a', type: 'cards' }
+];
+
+const map = L.map('map', { zoomControl: true }).setView([40.92, -124.10], 11);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+  attribution: '\u00a9 <a href="https://www.openstreetmap.org/copyright">OSM</a> \u00a9 <a href="https://carto.com/">CARTO</a>',
+  subdomains: 'abcd', maxZoom: 19
+}).addTo(map);
+
+const markers = {};
+function createMarker(loc) {
+  const isW = loc.isWedding;
+  const r = isW ? 14 : (loc.category === 'event' ? 10 : 8);
+  const m = L.circleMarker([loc.lat, loc.lng], { radius: r, fillColor: loc.color, color: isW ? '#a88a3c' : '#fff', weight: isW ? 3 : 2.5, opacity: 1, fillOpacity: 0.9 }).addTo(map);
+  const cl = loc.category === 'event' ? 'Event' : loc.category === 'hotel' ? 'Hotel' : loc.category === 'airport' ? 'Airport' : 'Things To Do';
+  m.bindPopup(`<div class="popup-cat" style="color:${loc.color};">${loc.icon} ${cl}</div><div class="popup-title">${loc.name}</div>${loc.venue ? `<div class="popup-line" style="font-weight:500;">${loc.venue}</div>` : ''}<div class="popup-line">${loc.address}</div>${loc.time ? `<div class="popup-line" style="color:#4a6741;font-weight:500;">${loc.time}</div>` : ''}${loc.attire ? `<div class="popup-line" style="font-size:0.78rem;">Attire: ${loc.attire}</div>` : ''}${loc.note ? `<div class="popup-note">${loc.note}</div>` : ''}<a class="popup-dir" href="https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}" target="_blank">Get Directions \u2197</a>`, { maxWidth: 280 });
+  markers[loc.id] = m;
+}
+locations.forEach(createMarker);
+
+const sidebar = document.getElementById('sidebar');
+function buildSidebar(activeDay) {
+  sidebar.innerHTML = '';
+  const vis = activeDay === 'all' ? sections : sections.filter(s => s.day === activeDay);
+  vis.forEach(sec => {
+    const locs = locations.filter(l => l.day === sec.day);
+    if (!locs.length) return;
+    if (sec.type === 'timeline') locs.sort((a, b) => (a.sortTime || 0) - (b.sortTime || 0));
+    const cd = document.createElement('div'); cd.className = 'category';
+    const h = document.createElement('div'); h.className = 'category-header';
+    h.innerHTML = `<span class="icon">${sec.icon}</span><span>${sec.label}${sec.sublabel ? ` <span style="font-weight:400;opacity:0.6;font-size:0.72rem;text-transform:none;">\u2014 ${sec.sublabel}</span>` : ''}</span><span class="arrow">\u25bc</span>`;
+    const it = document.createElement('div'); it.className = 'category-items';
+    h.addEventListener('click', () => { h.classList.toggle('collapsed'); it.classList.toggle('hidden'); });
+    locs.forEach(loc => {
+      const c = document.createElement('div');
+      if (sec.type === 'timeline') {
+        c.className = 'timeline-event' + (loc.isWedding ? ' is-wedding' : '');
+        c.innerHTML = `<div class="event-time">${loc.time}</div><div class="event-name">${loc.icon} ${loc.name}</div><div class="event-venue">${loc.venue || ''} \u00b7 ${loc.address}</div>${loc.attire ? `<span class="event-attire">${loc.attire}</span>` : ''}`;
+      } else {
+        c.className = 'location-card'; c.style.borderLeftColor = loc.color;
+        c.innerHTML = `<div class="name">${loc.icon} ${loc.name}</div><div class="address">${loc.address}</div>${loc.note ? `<div class="card-note">${loc.note}</div>` : ''}`;
+      }
+      c.dataset.id = loc.id;
+      c.addEventListener('click', () => { document.querySelectorAll('.timeline-event,.location-card').forEach(x => x.classList.remove('active')); c.classList.add('active'); map.setView([loc.lat, loc.lng], 14, { animate: true }); markers[loc.id].openPopup(); });
+      it.appendChild(c);
+    });
+    cd.appendChild(h); cd.appendChild(it); sidebar.appendChild(cd);
+  });
+}
+
+const dayTabs = document.querySelectorAll('.day-tab');
+function filterByDay(day) {
+  dayTabs.forEach(t => t.classList.toggle('active', t.dataset.day === day));
+  locations.forEach(loc => { if (day === 'all' || loc.day === day) markers[loc.id].addTo(map); else map.removeLayer(markers[loc.id]); });
+  const vl = day === 'all' ? locations : locations.filter(l => l.day === day);
+  if (vl.length) map.fitBounds(L.featureGroup(vl.map(l => markers[l.id])).getBounds().pad(0.12));
+  buildSidebar(day);
+}
+dayTabs.forEach(t => t.addEventListener('click', () => filterByDay(t.dataset.day)));
+buildSidebar('all');
+map.fitBounds(L.featureGroup(Object.values(markers)).getBounds().pad(0.1));
+</script>
+</body>
+</html>
