@@ -296,7 +296,7 @@
 
 <div class="header">
   <h1>Richelle & Stuart</h1>
-  <div class="subtitle">May 27–29, 2026  ·  Arcata, California</div>
+  <div class="subtitle">May 27–29, 2026  ·  Arcata, California</div>
   <div class="hashtag">#StuGotRich</div>
 </div>
 
@@ -321,42 +321,44 @@
       <div class="legend-item"><div class="legend-dot" style="background:#35566b;"></div> Hotels</div>
       <div class="legend-item"><div class="legend-dot" style="background:#6b5035;"></div> Airport</div>
       <div class="legend-item"><div class="legend-dot" style="background:#8b3a6b;"></div> Things To Do</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#a8552b;"></div> Our Party House</div>
     </div>
   </div>
 </div>
 
 <script>
 const locations = [
-  { id: 'breakfast', name: 'Pre-Hike Breakfast', day: 'wed', category: 'event', time: '9:00 AM \u2013 10:00 AM', sortTime: 900, venue: 'Cafe Brio', address: '791 G Street, Arcata, CA 95521', attire: 'Hiking Boots & Attire', lat: 40.8682, lng: -124.0828, note: 'Coffee & quick breakfast before heading into the redwoods', color: '#4a6741', icon: '\u2615' },
-  { id: 'hike', name: 'The Enchanted Redwood Hike', day: 'wed', category: 'event', time: '10:00 AM \u2013 2:00 PM', sortTime: 1000, venue: 'Trillium Falls Trail', address: 'Orick, CA 95555', attire: 'Hiking Boots & Attire', lat: 41.31606, lng: -124.04734, note: 'Morning hike through old-growth redwoods', color: '#4a6741', icon: '\ud83e\uddf6' },
-  { id: 'spa', name: 'Optional Bayside Spa Time', day: 'wed', category: 'event', time: '10:00 AM \u2013 5:00 PM', sortTime: 1001, venue: 'Humboldt Bay Social Club', address: '900 New Navy Base Rd, Samoa, CA 95564', attire: 'Bathing Suits or Birthday Suits', lat: 40.77969, lng: -124.20849, note: 'Relax before the festivities \u2014 hot tubs, sauna & bay views', color: '#4a6741', icon: '\u2728' },
-  { id: 'dinner', name: 'Redwood Dinner Gathering', day: 'wed', category: 'event', time: '6:00 PM \u2013 8:30 PM', sortTime: 1800, venue: "Larrupin' Cafe", address: '1658 Patricks Point Dr, Trinidad, CA 95570', attire: 'Redwood Dinner Vibes', lat: 41.08983, lng: -124.15144, note: 'Optional dinner & drinks after a day of adventure', color: '#4a6741', icon: '\ud83c\udf77' },
-  { id: 'coffee', name: 'Coffee & Shop Time', day: 'thu', category: 'event', time: '10:00 AM \u2013 1:00 PM', sortTime: 1000, venue: 'Northtown Coffee', address: '1603 G Street, Arcata, CA 95521', attire: 'Casual', lat: 40.8710, lng: -124.0829, note: 'Grab coffee, catch up, explore the Arcata shops', color: '#6b8f62', icon: '\u2615' },
-  { id: 'welcome', name: 'The Welcome Party', day: 'thu', category: 'event', time: '5:00 PM \u2013 9:00 PM', sortTime: 1700, venue: 'Humboldt Bay Social Club', address: '900 New Navy Base Rd, Samoa, CA 95564', attire: 'Coastal Cocktails', lat: 40.77969, lng: -124.20849, note: 'Cocktails, small bites & sunset views over the bay', color: '#6b8f62', icon: '\ud83e\udd42' },
-  { id: 'wedding', name: "Richelle & Stuart's Wedding", day: 'fri', category: 'event', time: '2:00 PM \u2013 10:00 PM', sortTime: 1400, venue: 'Ridgefield Weddings', address: '2242 Fickle Hill Rd, Arcata, CA 95521', attire: 'Formal \u2014 Enchanted', lat: 40.86745, lng: -124.04266, note: 'Romance beneath the redwoods', color: '#c9a84c', icon: '\ud83d\udc8d', isWedding: true },
-  { id: 'bluelake', name: 'Blue Lake Casino Hotel', day: 'stay', category: 'hotel', address: '777 Casino Way, Blue Lake, CA 95525', lat: 40.8835, lng: -123.9881, note: 'Casino, Spa & Pool \u00b7 From $141/night \u00b7 Code: 2605STUGOT', color: '#35566b', icon: '\ud83c\udfe8' },
-  { id: 'carterhouse', name: 'Carter House Inns', day: 'stay', category: 'hotel', address: '301 L Street, Eureka, CA 95501', lat: 40.8029, lng: -124.1637, note: 'Boutique inn & Restaurant 301', color: '#35566b', icon: '\ud83c\udfe8' },
-  { id: 'holidayinn', name: 'Holiday Inn Express & Suites', day: 'stay', category: 'hotel', address: '3107 Concorde Dr, McKinleyville, CA 95519', lat: 40.9466, lng: -124.1005, note: 'Near Arcata/Eureka Airport', color: '#35566b', icon: '\ud83c\udfe8' },
-  { id: 'bestwestern', name: 'Best Western Plus Humboldt Bay Inn', day: 'stay', category: 'hotel', address: '232 W 5th Street, Eureka, CA 95501', lat: 40.7999, lng: -124.1665, note: 'Downtown Eureka', color: '#35566b', icon: '\ud83c\udfe8' },
-  { id: 'acv', name: 'Arcata / Eureka Airport (ACV)', day: 'stay', category: 'airport', address: '3561 Boeing Ave, McKinleyville, CA 95519', lat: 40.9781, lng: -124.1086, note: '30\u201345 min from venues \u00b7 Direct flights via Breeze from Burbank (~$150 RT)', color: '#6b5035', icon: '\u2708\ufe0f' },
-  { id: 'trinidad', name: 'Explore Trinidad', day: 'explore', category: 'activity', address: 'Trinidad, CA 95570', lat: 41.0592, lng: -124.1434, note: '20 min north \u00b7 Walk Trinidad Head for unreal views', color: '#8b3a6b', icon: '\ud83c\udf0a' },
-  { id: 'ladybird', name: 'Lady Bird Johnson Grove', day: 'explore', category: 'activity', address: 'Bald Hills Rd, Orick, CA 95555', venue: 'Redwood National Park', lat: 41.3581, lng: -124.0244, note: 'Easy scenic stroll through ancient redwoods', color: '#8b3a6b', icon: '\ud83c\udf32' },
-  { id: 'prairiecreek', name: 'Prairie Creek / Fern Canyon', day: 'explore', category: 'activity', address: 'Newton B. Drury Scenic Pkwy, Orick, CA 95555', lat: 41.3728, lng: -124.0284, note: 'Fern Canyon \u2014 popular day trip from Arcata', color: '#8b3a6b', icon: '\ud83c\udf3f' },
-  { id: 'arcataplaza', name: 'Eat & Drink in Arcata', day: 'explore', category: 'activity', address: 'Arcata Plaza, Arcata, CA 95521', lat: 40.8682, lng: -124.0828, note: 'Walk the Plaza \u00b7 Coffee, pastries & local restaurants', color: '#8b3a6b', icon: '\ud83c\udf7d\ufe0f' },
-  { id: 'moonstone', name: 'Moonstone Beach', day: 'explore', category: 'activity', address: '100 Moonstone Beach Rd, Trinidad, CA 95570', lat: 41.0474, lng: -124.1342, note: 'Dramatic, romantic Northern California coastline', color: '#8b3a6b', icon: '\ud83c\udfd6\ufe0f' }
+  { id: 'breakfast', name: 'Pre-Hike Breakfast', day: 'wed', category: 'event', time: '9:00 AM – 10:00 AM', sortTime: 900, venue: 'Cafe Brio', address: '791 G Street, Arcata, CA 95521', attire: 'Hiking Boots & Attire', lat: 40.8682, lng: -124.0828, note: 'Coffee & quick breakfast before heading into the redwoods', color: '#4a6741', icon: '☕' },
+  { id: 'hike', name: 'The Enchanted Redwood Hike', day: 'wed', category: 'event', time: '10:00 AM – 2:00 PM', sortTime: 1000, venue: 'Trillium Falls Trail', address: 'Orick, CA 95555', attire: 'Hiking Boots & Attire', lat: 41.31606, lng: -124.04734, note: 'Morning hike through old-growth redwoods', color: '#4a6741', icon: '🧶' },
+  { id: 'spa', name: 'Optional Bayside Spa Time', day: 'wed', category: 'event', time: '10:00 AM – 5:00 PM', sortTime: 1001, venue: 'Humboldt Bay Social Club', address: '900 New Navy Base Rd, Samoa, CA 95564', attire: 'Bathing Suits or Birthday Suits', lat: 40.77969, lng: -124.20849, note: 'Relax before the festivities — hot tubs, sauna & bay views', color: '#4a6741', icon: '✨' },
+  { id: 'dinner', name: 'Redwood Dinner Gathering', day: 'wed', category: 'event', time: '6:00 PM – 8:30 PM', sortTime: 1800, venue: "Larrupin' Cafe", address: '1658 Patricks Point Dr, Trinidad, CA 95570', attire: 'Redwood Dinner Vibes', lat: 41.08983, lng: -124.15144, note: 'Optional dinner & drinks after a day of adventure', color: '#4a6741', icon: '🍷' },
+  { id: 'coffee', name: 'Coffee & Shop Time', day: 'thu', category: 'event', time: '10:00 AM – 1:00 PM', sortTime: 1000, venue: 'Northtown Coffee', address: '1603 G Street, Arcata, CA 95521', attire: 'Casual', lat: 40.8710, lng: -124.0829, note: 'Grab coffee, catch up, explore the Arcata shops', color: '#6b8f62', icon: '☕' },
+  { id: 'welcome', name: 'The Welcome Party', day: 'thu', category: 'event', time: '5:00 PM – 9:00 PM', sortTime: 1700, venue: 'Humboldt Bay Social Club', address: '900 New Navy Base Rd, Samoa, CA 95564', attire: 'Coastal Cocktails', lat: 40.77969, lng: -124.20849, note: 'Cocktails, small bites & sunset views over the bay', color: '#6b8f62', icon: '🥂' },
+  { id: 'wedding', name: "Richelle & Stuart's Wedding", day: 'fri', category: 'event', time: '2:00 PM – 10:00 PM', sortTime: 1400, venue: 'Ridgefield Weddings', address: '2242 Fickle Hill Rd, Arcata, CA 95521', attire: 'Formal — Enchanted', lat: 40.86745, lng: -124.04266, note: 'Romance beneath the redwoods', color: '#c9a84c', icon: '💍', isWedding: true },
+  { id: 'bluelake', name: 'Blue Lake Casino Hotel', day: 'stay', category: 'hotel', address: '777 Casino Way, Blue Lake, CA 95525', lat: 40.8835, lng: -123.9881, note: 'Casino, Spa & Pool · From $141/night · Code: 2605STUGOT', color: '#35566b', icon: '🏨' },
+  { id: 'carterhouse', name: 'Carter House Inns', day: 'stay', category: 'hotel', address: '301 L Street, Eureka, CA 95501', lat: 40.8029, lng: -124.1637, note: 'Boutique inn & Restaurant 301', color: '#35566b', icon: '🏨' },
+  { id: 'holidayinn', name: 'Holiday Inn Express & Suites', day: 'stay', category: 'hotel', address: '3107 Concorde Dr, McKinleyville, CA 95519', lat: 40.9466, lng: -124.1005, note: 'Near Arcata/Eureka Airport', color: '#35566b', icon: '🏨' },
+  { id: 'bestwestern', name: 'Best Western Plus Humboldt Bay Inn', day: 'stay', category: 'hotel', address: '232 W 5th Street, Eureka, CA 95501', lat: 40.7999, lng: -124.1665, note: 'Downtown Eureka', color: '#35566b', icon: '🏨' },
+  { id: 'acv', name: 'Arcata / Eureka Airport (ACV)', day: 'stay', category: 'airport', address: '3561 Boeing Ave, McKinleyville, CA 95519', lat: 40.9781, lng: -124.1086, note: '30–45 min from venues · Direct flights via Breeze from Burbank (~$150 RT)', color: '#6b5035', icon: '✈️' },
+  { id: 'trinidad', name: 'Explore Trinidad', day: 'explore', category: 'activity', address: 'Trinidad, CA 95570', lat: 41.0592, lng: -124.1434, note: '20 min north · Walk Trinidad Head for unreal views', color: '#8b3a6b', icon: '🌊' },
+  { id: 'ladybird', name: 'Lady Bird Johnson Grove', day: 'explore', category: 'activity', address: 'Bald Hills Rd, Orick, CA 95555', venue: 'Redwood National Park', lat: 41.3581, lng: -124.0244, note: 'Easy scenic stroll through ancient redwoods', color: '#8b3a6b', icon: '🌲' },
+  { id: 'prairiecreek', name: 'Prairie Creek / Fern Canyon', day: 'explore', category: 'activity', address: 'Newton B. Drury Scenic Pkwy, Orick, CA 95555', lat: 41.3728, lng: -124.0284, note: 'Fern Canyon — popular day trip from Arcata', color: '#8b3a6b', icon: '🌿' },
+  { id: 'arcataplaza', name: 'Eat & Drink in Arcata', day: 'explore', category: 'activity', address: 'Arcata Plaza, Arcata, CA 95521', lat: 40.8682, lng: -124.0828, note: 'Walk the Plaza · Coffee, pastries & local restaurants', color: '#8b3a6b', icon: '🍽️' },
+  { id: 'moonstone', name: 'Moonstone Beach', day: 'explore', category: 'activity', address: '100 Moonstone Beach Rd, Trinidad, CA 95570', lat: 41.0474, lng: -124.1342, note: 'Dramatic, romantic Northern California coastline', color: '#8b3a6b', icon: '🏖️' },
+  { id: 'partyhouse', name: 'Bride & Groom Party House', day: 'stay', category: 'hotel', address: '213 Bazemore Lane, Trinidad, CA 95570', lat: 41.12744, lng: -124.158987, note: 'Where the bride & groom are staying · May 28–31 · Home base for the weekend', color: '#a8552b', icon: '🏡', alwaysShow: true }
 ];
 
 const sections = [
-  { day: 'wed', label: 'Wednesday, May 27', sublabel: 'Adventure Day', icon: '\ud83c\udf32', type: 'timeline' },
-  { day: 'thu', label: 'Thursday, May 28', sublabel: 'Welcome Day', icon: '\ud83e\udd42', type: 'timeline' },
-  { day: 'fri', label: 'Friday, May 29', sublabel: 'Wedding Day', icon: '\ud83d\udc8d', type: 'timeline' },
-  { day: 'stay', label: 'Hotels & Airport', sublabel: '', icon: '\ud83c\udfe8', type: 'cards' },
-  { day: 'explore', label: 'Things To Do', sublabel: 'Anytime', icon: '\ud83c\udf0a', type: 'cards' }
+  { day: 'wed', label: 'Wednesday, May 27', sublabel: 'Adventure Day', icon: '🌲', type: 'timeline' },
+  { day: 'thu', label: 'Thursday, May 28', sublabel: 'Welcome Day', icon: '🥂', type: 'timeline' },
+  { day: 'fri', label: 'Friday, May 29', sublabel: 'Wedding Day', icon: '💍', type: 'timeline' },
+  { day: 'stay', label: 'Hotels & Airport', sublabel: '', icon: '🏨', type: 'cards' },
+  { day: 'explore', label: 'Things To Do', sublabel: 'Anytime', icon: '🌊', type: 'cards' }
 ];
 
 const map = L.map('map', { zoomControl: true }).setView([40.92, -124.10], 11);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-  attribution: '\u00a9 <a href="https://www.openstreetmap.org/copyright">OSM</a> \u00a9 <a href="https://carto.com/">CARTO</a>',
+  attribution: '© <a href="https://www.openstreetmap.org/copyright">OSM</a> © <a href="https://carto.com/">CARTO</a>',
   subdomains: 'abcd', maxZoom: 19
 }).addTo(map);
 
@@ -365,8 +367,8 @@ function createMarker(loc) {
   const isW = loc.isWedding;
   const r = isW ? 14 : (loc.category === 'event' ? 10 : 8);
   const m = L.circleMarker([loc.lat, loc.lng], { radius: r, fillColor: loc.color, color: isW ? '#a88a3c' : '#fff', weight: isW ? 3 : 2.5, opacity: 1, fillOpacity: 0.9 }).addTo(map);
-  const cl = loc.category === 'event' ? 'Event' : loc.category === 'hotel' ? 'Hotel' : loc.category === 'airport' ? 'Airport' : 'Things To Do';
-  m.bindPopup(`<div class="popup-cat" style="color:${loc.color};">${loc.icon} ${cl}</div><div class="popup-title">${loc.name}</div>${loc.venue ? `<div class="popup-line" style="font-weight:500;">${loc.venue}</div>` : ''}<div class="popup-line">${loc.address}</div>${loc.time ? `<div class="popup-line" style="color:#4a6741;font-weight:500;">${loc.time}</div>` : ''}${loc.attire ? `<div class="popup-line" style="font-size:0.78rem;">Attire: ${loc.attire}</div>` : ''}${loc.note ? `<div class="popup-note">${loc.note}</div>` : ''}<a class="popup-dir" href="https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}" target="_blank">Get Directions \u2197</a>`, { maxWidth: 280 });
+  const cl = loc.alwaysShow ? 'Home Base' : loc.category === 'event' ? 'Event' : loc.category === 'hotel' ? 'Hotel' : loc.category === 'airport' ? 'Airport' : 'Things To Do';
+  m.bindPopup(`<div class="popup-cat" style="color:${loc.color};">${loc.icon} ${cl}</div><div class="popup-title">${loc.name}</div>${loc.venue ? `<div class="popup-line" style="font-weight:500;">${loc.venue}</div>` : ''}<div class="popup-line">${loc.address}</div>${loc.time ? `<div class="popup-line" style="color:#4a6741;font-weight:500;">${loc.time}</div>` : ''}${loc.attire ? `<div class="popup-line" style="font-size:0.78rem;">Attire: ${loc.attire}</div>` : ''}${loc.note ? `<div class="popup-note">${loc.note}</div>` : ''}<a class="popup-dir" href="https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}" target="_blank">Get Directions ↗</a>`, { maxWidth: 280 });
   markers[loc.id] = m;
 }
 locations.forEach(createMarker);
@@ -381,14 +383,14 @@ function buildSidebar(activeDay) {
     if (sec.type === 'timeline') locs.sort((a, b) => (a.sortTime || 0) - (b.sortTime || 0));
     const cd = document.createElement('div'); cd.className = 'category';
     const h = document.createElement('div'); h.className = 'category-header';
-    h.innerHTML = `<span class="icon">${sec.icon}</span><span>${sec.label}${sec.sublabel ? ` <span style="font-weight:400;opacity:0.6;font-size:0.72rem;text-transform:none;">\u2014 ${sec.sublabel}</span>` : ''}</span><span class="arrow">\u25bc</span>`;
+    h.innerHTML = `<span class="icon">${sec.icon}</span><span>${sec.label}${sec.sublabel ? ` <span style="font-weight:400;opacity:0.6;font-size:0.72rem;text-transform:none;">— ${sec.sublabel}</span>` : ''}</span><span class="arrow">▼</span>`;
     const it = document.createElement('div'); it.className = 'category-items';
     h.addEventListener('click', () => { h.classList.toggle('collapsed'); it.classList.toggle('hidden'); });
     locs.forEach(loc => {
       const c = document.createElement('div');
       if (sec.type === 'timeline') {
         c.className = 'timeline-event' + (loc.isWedding ? ' is-wedding' : '');
-        c.innerHTML = `<div class="event-time">${loc.time}</div><div class="event-name">${loc.icon} ${loc.name}</div><div class="event-venue">${loc.venue || ''} \u00b7 ${loc.address}</div>${loc.attire ? `<span class="event-attire">${loc.attire}</span>` : ''}`;
+        c.innerHTML = `<div class="event-time">${loc.time}</div><div class="event-name">${loc.icon} ${loc.name}</div><div class="event-venue">${loc.venue || ''} · ${loc.address}</div>${loc.attire ? `<span class="event-attire">${loc.attire}</span>` : ''}`;
       } else {
         c.className = 'location-card'; c.style.borderLeftColor = loc.color;
         c.innerHTML = `<div class="name">${loc.icon} ${loc.name}</div><div class="address">${loc.address}</div>${loc.note ? `<div class="card-note">${loc.note}</div>` : ''}`;
@@ -404,8 +406,8 @@ function buildSidebar(activeDay) {
 const dayTabs = document.querySelectorAll('.day-tab');
 function filterByDay(day) {
   dayTabs.forEach(t => t.classList.toggle('active', t.dataset.day === day));
-  locations.forEach(loc => { if (day === 'all' || loc.day === day) markers[loc.id].addTo(map); else map.removeLayer(markers[loc.id]); });
-  const vl = day === 'all' ? locations : locations.filter(l => l.day === day);
+  locations.forEach(loc => { if (loc.alwaysShow || day === 'all' || loc.day === day) markers[loc.id].addTo(map); else map.removeLayer(markers[loc.id]); });
+  const vl = day === 'all' ? locations : locations.filter(l => l.day === day || l.alwaysShow);
   if (vl.length) map.fitBounds(L.featureGroup(vl.map(l => markers[l.id])).getBounds().pad(0.12));
   buildSidebar(day);
 }
